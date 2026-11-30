@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+    modId = "nekorooptimization"
+    version = "${version}"
+    displayName = "Nekoro Optimization"
+    logoFile = "assets/nekorooptimization/icon.png"
+    logoBlur = false
+    authors = "Alolan Xardas"
+    description = '''
+Small optimizations and fixes in one config file: far mobs pause until a player comes near, mobs spawn only near players, far water and lava flow more slowly, mobs that picked up items can still despawn, furnaces remember their recipe, tags with a missing entry still load, higher network limits, no drawing of the world's underside, freeing graphics memory other mods leave behind and a log filter.
+'''
+
+[[dependencies.nekorooptimization]]
+    modId = "neoforge"
+    type = "required"
+    versionRange = "[21.1,)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.nekorooptimization]]
+    modId = "minecraft"
+    type = "required"
+    versionRange = "[1.21.1,1.22)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[mixins]]
+    config = "nekorooptimization.mixins.json"

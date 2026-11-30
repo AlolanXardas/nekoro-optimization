@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.xardas.nekorooptimization.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractFurnaceBlockEntityMixin",
+    "ClientboundLevelChunkPacketDataMixin",
+    "CompressionDecoderMixin",
+    "CompressionEncoderMixin",
+    "FriendlyByteBufMixin",
+    "MobMixin",
+    "NaturalSpawnerMixin",
+    "NbtAccounterMixin",
+    "PathPackResourcesMixin",
+    "ServerCommonPacketListenerImplMixin",
+    "ServerLevelMixin",
+    "ServerLoginPacketListenerImplMixin",
+    "TagLoaderMixin",
+    "TagParserMixin"
+  ],
+  "client": [
+    "client.BlockMixin",
+    "client.RenderTargetMixin",
+    "client.SodiumOcclusionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

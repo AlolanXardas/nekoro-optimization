@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "nekorooptimization",
+  "version": "${version}",
+  "name": "Nekoro Optimization",
+  "description": "Small optimizations and fixes in one config file: far mobs pause until a player comes near, mobs spawn only near players, far water and lava flow more slowly, mobs that picked up items can still despawn, furnaces remember their recipe, tags with a missing entry still load, higher network limits, no drawing of the world's underside, freeing graphics memory other mods leave behind and a log filter.",
+  "authors": [
+    "Alolan Xardas"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.xardas.nekorooptimization.fabric.NekoroOptimizationFabric"
+    ]
+  },
+  "mixins": [
+    "nekorooptimization.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "icon": "assets/nekorooptimization/icon.png"
+}

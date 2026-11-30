@@ -1,0 +1,73 @@
+{
+  // Mobs far from every player stop moving and thinking until a player comes closer.
+  // Tamed, leashed, riding, hurt or dying mobs always keep going, and so do the mobs listed in always_tick.
+  "far_mobs": {
+    "enabled": true,
+    "horizontal_distance": 48,
+    "vertical_distance": 32,
+    // Entity ids, or "modid:*" for every entity of a mod.
+    // Zombies, skeletons, creepers and endermen are here so mob farms keep working.
+    "always_tick": [
+      "minecraft:ender_dragon", "minecraft:wither", "minecraft:elder_guardian", "minecraft:warden",
+      "minecraft:phantom", "minecraft:ghast", "minecraft:zombie", "minecraft:zombie_villager",
+      "minecraft:skeleton", "minecraft:creeper", "minecraft:enderman", "minecolonies:*"
+    ],
+    // Chunks kept loaded with /forceload count as near a player.
+    "tick_in_force_loaded_chunks": true
+  },
+
+  // Monsters and animals only spawn this close to a player (the game normally tries up to 128 blocks).
+  "near_spawning": {
+    "enabled": true,
+    "horizontal_distance": 64,
+    "vertical_distance": 32
+  },
+
+  // Water and lava far from every player flow more slowly.
+  "far_fluids": {
+    "enabled": true,
+    "horizontal_distance": 48,
+    "vertical_distance": 32,
+    // Chance (0 to 1) that a far fluid waits instead of flowing.
+    "delay_chance": 0.5
+  },
+
+  // Mobs that picked up an item can still despawn; they drop the item when they do.
+  "despawn_with_items": true,
+
+  // Furnaces remember the last recipe instead of searching every time.
+  "furnace_recipe_cache": true,
+
+  // A tag with a missing entry still loads without that entry (normally the whole tag is lost).
+  "skip_missing_tag_entries": true,
+
+  // Higher network limits, for big packs. They work best when the server and the players have the mod.
+  "network": {
+    "max_nbt_mb": 64,
+    "max_packet_mb": 64,
+    "max_chunk_packet_mb": 16,
+    "keep_alive_timeout_seconds": 30,
+    "login_timeout_seconds": 120,
+    // Commands and items with text NBT nested deeper than this are refused instead of crashing the server.
+    "max_text_nbt_depth": 512
+  },
+
+  // Only for the player's own game.
+  "client": {
+    // Skips drawing the underside of the lowest block layer (only visible from the void).
+    "cull_world_bottom": true,
+    // Frees graphics memory left behind by screens and effects that other mods forget to clean up.
+    "free_lost_render_targets": true
+  },
+
+  // Log lines to hide from the console and latest.log.
+  "log_filter": {
+    // A line is hidden when it contains one of these texts.
+    "phrases": [],
+    // A line is hidden when it matches one of these regular expressions.
+    "regex": [],
+    // For finding the mod behind a log line: the first line containing one of these texts is followed by
+    // the list of code calls that led to it.
+    "trace": []
+  }
+}
