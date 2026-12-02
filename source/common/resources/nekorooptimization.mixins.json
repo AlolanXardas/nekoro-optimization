@@ -21,6 +21,7 @@
   ],
   "client": [
     "client.BlockMixin",
+    "client.InputConstantsMixin",
     "client.RenderTargetMixin",
     "client.SodiumOcclusionMixin"
   ],

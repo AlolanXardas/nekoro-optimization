@@ -57,7 +57,9 @@
     // Skips drawing the underside of the lowest block layer (only visible from the void).
     "cull_world_bottom": true,
     // Frees graphics memory left behind by screens and effects that other mods forget to clean up.
-    "free_lost_render_targets": true
+    "free_lost_render_targets": true,
+    // A mod that checks a key binding with no key counts it as not pressed instead of crashing the game.
+    "safe_key_checks": true
   },
 
   // Log lines to hide from the console and latest.log.

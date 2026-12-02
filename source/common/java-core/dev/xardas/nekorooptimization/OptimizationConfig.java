@@ -67,7 +67,9 @@ public final class OptimizationConfig {
                 // Skips drawing the underside of the lowest block layer (only visible from the void).
                 "cull_world_bottom": true,
                 // Frees graphics memory left behind by screens and effects that other mods forget to clean up.
-                "free_lost_render_targets": true
+                "free_lost_render_targets": true,
+                // A mod that checks a key binding with no key counts it as not pressed instead of crashing the game.
+                "safe_key_checks": true
               },
 
               // Log lines to hide from the console and latest.log.
@@ -108,6 +110,7 @@ public final class OptimizationConfig {
     public final int maxTextNbtDepth;
     public final boolean cullWorldBottom;
     public final boolean freeLostRenderTargets;
+    public final boolean safeKeyChecks;
     public final List<String> logPhrases;
     public final List<String> logRegex;
     public final List<String> logTrace;
@@ -149,6 +152,7 @@ public final class OptimizationConfig {
         JsonObject client = JsonFile.obj(root, "client");
         cullWorldBottom = JsonFile.bool(client, "cull_world_bottom", true);
         freeLostRenderTargets = JsonFile.bool(client, "free_lost_render_targets", true);
+        safeKeyChecks = JsonFile.bool(client, "safe_key_checks", true);
 
         JsonObject log = JsonFile.obj(root, "log_filter");
         logPhrases = JsonFile.strings(log, "phrases");
