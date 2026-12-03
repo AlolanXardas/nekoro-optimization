@@ -45,6 +45,8 @@ public final class FarTicking {
         if (!config.farMobs || !(entity instanceof Mob mob)) return false;
         if (mob.isPassenger() || mob.isVehicle() || mob.isLeashed() || mob.hurtTime > 0 || mob.isDeadOrDying()) return false;
         if (mob instanceof OwnableEntity owned && owned.getOwnerUUID() != null) return false;
+        // falling mobs land first (mob farm drops, Pokemon sent out from high up), then they may wait
+        if (mob.fallDistance > 0 || mob.getDeltaMovement().y < -0.1) return false;
         if (nearPlayer(level, mob.getX(), mob.getY(), mob.getZ(), config.farMobsHorizontal, config.farMobsVertical)) return false;
         if (config.tickInForcedChunks && forceLoaded(level, mob.blockPosition())) return false;
         return !ALWAYS_TICK.computeIfAbsent(mob.getType(), type -> listed(type, config));
