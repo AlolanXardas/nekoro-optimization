@@ -32,6 +32,17 @@
     "delay_chance": 0.5
   },
 
+  // Dropped items join stacks of the same item from far away (vanilla: half a block), so mining does
+  // not litter the ground (instead of mods like Get It Together). Lower the distances if item sorters
+  // or farms with items in water streams get mixed up.
+  "merge_items": {
+    "enabled": true,
+    "horizontal_distance": 16.0,
+    "vertical_distance": 16.0,
+    // the joined stack moves to where the newer item fell, so the drops follow the player
+    "move_to_newest": true
+  },
+
   // Mobs that picked up an item can still despawn; they drop the item when they do.
   "despawn_with_items": true,
 

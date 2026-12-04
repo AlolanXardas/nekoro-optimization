@@ -42,6 +42,17 @@ public final class OptimizationConfig {
                 "delay_chance": 0.5
               },
 
+              // Dropped items join stacks of the same item from far away (vanilla: half a block), so mining does
+              // not litter the ground (instead of mods like Get It Together). Lower the distances if item sorters
+              // or farms with items in water streams get mixed up.
+              "merge_items": {
+                "enabled": true,
+                "horizontal_distance": 16.0,
+                "vertical_distance": 16.0,
+                // the joined stack moves to where the newer item fell, so the drops follow the player
+                "move_to_newest": true
+              },
+
               // Mobs that picked up an item can still despawn; they drop the item when they do.
               "despawn_with_items": true,
 
@@ -100,6 +111,10 @@ public final class OptimizationConfig {
     public final int fluidVertical;
     public final double fluidDelayChance;
     public final boolean despawnWithItems;
+    public final boolean mergeItems;
+    public final double mergeHorizontal;
+    public final double mergeVertical;
+    public final boolean mergeMoveToNewest;
     public final boolean furnaceRecipeCache;
     public final boolean skipMissingTagEntries;
     public final long maxNbtBytes;
@@ -138,6 +153,11 @@ public final class OptimizationConfig {
         fluidDelayChance = JsonFile.number(fluids, "delay_chance", 0.5);
 
         despawnWithItems = JsonFile.bool(root, "despawn_with_items", true);
+        JsonObject merge = JsonFile.obj(root, "merge_items");
+        mergeItems = JsonFile.bool(merge, "enabled", true);
+        mergeHorizontal = Math.max(0, Math.min(32, JsonFile.number(merge, "horizontal_distance", 16.0)));
+        mergeVertical = Math.max(0, Math.min(32, JsonFile.number(merge, "vertical_distance", 16.0)));
+        mergeMoveToNewest = JsonFile.bool(merge, "move_to_newest", true);
         furnaceRecipeCache = JsonFile.bool(root, "furnace_recipe_cache", true);
         skipMissingTagEntries = JsonFile.bool(root, "skip_missing_tag_entries", true);
 

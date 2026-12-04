@@ -9,6 +9,7 @@
     "CompressionDecoderMixin",
     "CompressionEncoderMixin",
     "FriendlyByteBufMixin",
+    "ItemEntityMixin",
     "MobMixin",
     "NaturalSpawnerMixin",
     "NbtAccounterMixin",
