@@ -1,6 +1,6 @@
 # Nekoro Optimization
 
-Small optimizations and fixes in one config file: far mobs pause until a player comes near, mobs spawn only near players, far water and lava flow more slowly, mobs that picked up items can still despawn, furnaces remember their recipe, tags with a missing entry still load, higher network limits, no drawing of the world's underside, freeing graphics memory other mods leave behind and a log filter.
+Small optimizations and fixes in one config file: far mobs pause until a player comes near, mobs spawn only near players, far water and lava flow more slowly, mobs that picked up items can still despawn, furnaces remember their recipe, leaves of cut trees fall quickly, tags with a missing entry still load, higher network limits, no drawing of the world's underside, freeing graphics memory other mods leave behind and a log filter.
 
 Made for my Nekoro Pokemon modpack, but it works with any mods.
 

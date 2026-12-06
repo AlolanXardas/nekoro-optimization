@@ -46,6 +46,9 @@
   // Mobs that picked up an item can still despawn; they drop the item when they do.
   "despawn_with_items": true,
 
+  // Leaves of a cut tree fall within a second instead of minutes. Dynamic Trees leaves are left to that mod.
+  "fast_leaf_decay": true,
+
   // Furnaces remember the last recipe instead of searching every time.
   "furnace_recipe_cache": true,
 
@@ -71,6 +74,15 @@
     "free_lost_render_targets": true,
     // A mod that checks a key binding with no key counts it as not pressed instead of crashing the game.
     "safe_key_checks": true
+  },
+
+  // For finding what freezes the game: when the server or the game window stops working for this many
+  // seconds (also while the world is saving), a list of what every part of the game is doing is written
+  // to logs/nekoro-hang-<time>.txt, a few times while it lasts. Costs nothing while it is off.
+  "hang_watch": {
+    "enabled": false,
+    "seconds": 10,
+    "dumps": 3
   },
 
   // Log lines to hide from the console and latest.log.

@@ -10,6 +10,8 @@
     "CompressionEncoderMixin",
     "FriendlyByteBufMixin",
     "ItemEntityMixin",
+    "LeavesBlockMixin",
+    "MinecraftServerHangMixin",
     "MobMixin",
     "NaturalSpawnerMixin",
     "NbtAccounterMixin",
@@ -22,7 +24,10 @@
   ],
   "client": [
     "client.BlockMixin",
+    "client.CreateWorldScreenHangMixin",
     "client.InputConstantsMixin",
+    "client.MinecraftHangMixin",
+    "client.WorldOpenFlowsHangMixin",
     "client.RenderTargetMixin",
     "client.SodiumOcclusionMixin"
   ],

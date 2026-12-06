@@ -56,6 +56,9 @@ public final class OptimizationConfig {
               // Mobs that picked up an item can still despawn; they drop the item when they do.
               "despawn_with_items": true,
 
+              // Leaves of a cut tree fall within a second instead of minutes. Dynamic Trees leaves are left to that mod.
+              "fast_leaf_decay": true,
+
               // Furnaces remember the last recipe instead of searching every time.
               "furnace_recipe_cache": true,
 
@@ -81,6 +84,15 @@ public final class OptimizationConfig {
                 "free_lost_render_targets": true,
                 // A mod that checks a key binding with no key counts it as not pressed instead of crashing the game.
                 "safe_key_checks": true
+              },
+
+              // For finding what freezes the game: when the server or the game window stops working for this many
+              // seconds (also while the world is saving), a list of what every part of the game is doing is written
+              // to logs/nekoro-hang-<time>.txt, a few times while it lasts. Costs nothing while it is off.
+              "hang_watch": {
+                "enabled": false,
+                "seconds": 10,
+                "dumps": 3
               },
 
               // Log lines to hide from the console and latest.log.
@@ -115,6 +127,7 @@ public final class OptimizationConfig {
     public final double mergeHorizontal;
     public final double mergeVertical;
     public final boolean mergeMoveToNewest;
+    public final boolean fastLeafDecay;
     public final boolean furnaceRecipeCache;
     public final boolean skipMissingTagEntries;
     public final long maxNbtBytes;
@@ -126,6 +139,9 @@ public final class OptimizationConfig {
     public final boolean cullWorldBottom;
     public final boolean freeLostRenderTargets;
     public final boolean safeKeyChecks;
+    public final boolean hangWatch;
+    public final int hangSeconds;
+    public final int hangDumps;
     public final List<String> logPhrases;
     public final List<String> logRegex;
     public final List<String> logTrace;
@@ -158,6 +174,7 @@ public final class OptimizationConfig {
         mergeHorizontal = Math.max(0, Math.min(32, JsonFile.number(merge, "horizontal_distance", 16.0)));
         mergeVertical = Math.max(0, Math.min(32, JsonFile.number(merge, "vertical_distance", 16.0)));
         mergeMoveToNewest = JsonFile.bool(merge, "move_to_newest", true);
+        fastLeafDecay = JsonFile.bool(root, "fast_leaf_decay", true);
         furnaceRecipeCache = JsonFile.bool(root, "furnace_recipe_cache", true);
         skipMissingTagEntries = JsonFile.bool(root, "skip_missing_tag_entries", true);
 
@@ -173,6 +190,11 @@ public final class OptimizationConfig {
         cullWorldBottom = JsonFile.bool(client, "cull_world_bottom", true);
         freeLostRenderTargets = JsonFile.bool(client, "free_lost_render_targets", true);
         safeKeyChecks = JsonFile.bool(client, "safe_key_checks", true);
+
+        JsonObject hang = JsonFile.obj(root, "hang_watch");
+        hangWatch = JsonFile.bool(hang, "enabled", false);
+        hangSeconds = Math.max(3, JsonFile.integer(hang, "seconds", 10));
+        hangDumps = Math.max(1, Math.min(10, JsonFile.integer(hang, "dumps", 3)));
 
         JsonObject log = JsonFile.obj(root, "log_filter");
         logPhrases = JsonFile.strings(log, "phrases");
