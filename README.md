@@ -16,7 +16,7 @@ Fabric needs Fabric API.
 
 ## Config
 
-`config/Nekoro/optimization.json`. Every feature can be turned off there, and every option is explained in the file.
+`config/Nekoro/Optimization/options.json`. Every feature can be turned off there, and every option is explained in the file.
 
 ## License
 

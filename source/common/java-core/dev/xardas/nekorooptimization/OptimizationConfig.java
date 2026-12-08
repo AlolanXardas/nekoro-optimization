@@ -5,7 +5,7 @@ import java.util.List;
 
 import com.google.gson.JsonObject;
 
-/** Settings from config/Nekoro/optimization.json. Each load builds a new snapshot; code reads {@link #get()}. */
+/** Settings from config/Nekoro/Optimization/options.json. Each load builds a new snapshot; code reads {@link #get()}. */
 public final class OptimizationConfig {
     private static final String DEFAULTS = """
             {
@@ -207,7 +207,7 @@ public final class OptimizationConfig {
     }
 
     public static void load() {
-        Path file = Platform.INSTANCE.configDir().resolve("Nekoro").resolve("optimization.json");
+        Path file = Platform.INSTANCE.configDir().resolve("Nekoro").resolve("Optimization").resolve("options.json");
         current = new OptimizationConfig(JsonFile.read(file, DEFAULTS));
         FarTicking.clearCache();
     }
